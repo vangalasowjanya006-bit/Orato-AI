@@ -1,50 +1,57 @@
 # Orato AI
 
-## Project Overview
+Orato AI is a speech intelligence and communication coaching platform that helps users evaluate their speaking skills, practice different communication scenarios, and track their progress over time.
 
-Orato AI is a speech intelligence and communication coaching web application for evaluating spoken delivery, practicing structured scenarios, and tracking progress over time.
-
-Users can record audio in the browser or upload audio files. The backend transcribes speech with Faster-Whisper (with a targeted Gemini audio fallback for Telugu script when needed), analyzes acoustic signals from the waveform, computes deterministic five-pillar scores, generates coaching feedback using Google Gemini with a rule-based fallback, and exports multilingual PDF reports.
+Users can record their voice or upload audio files to receive speech transcriptions, detailed communication scores, acoustic analysis, and AI-powered coaching feedback. The platform also supports multilingual speech recognition, personalized practice, and downloadable PDF reports.
 
 ## Key Features
 
-- **Audio Recording and Upload:** Record live speech or upload WAV, MP3, M4A, OGG, or WEBM files up to 20 MB with optional audio retention for playback.
-- **Multilingual Speech Transcription:** Uses Faster-Whisper (`small`, INT8) with automatic language detection and explicit support for English, Telugu, Hindi, Tamil, and Kannada. When Telugu script output from Whisper falls back to non-Telugu characters or loops and `GEMINI_API_KEY` is configured, Orato AI uses Gemini audio transcription as a fallback to preserve Telugu script.
-- **Five-Pillar Evaluation:** Scores each recording from 0 to 100 across Fluency (22%), Clarity (22%), Vocabulary (16%), Acoustic Delivery (22%), and Grammar (18%).
-- **AI Coaching and Fallback:** Uses Google Gemini (`gemini-3-flash-preview` by default) for structured assessments, strengths, improvement areas, sentence corrections, vocabulary alternatives, and practice drills. Automatically falls back to deterministic local rules when Gemini is unavailable and clearly labels the feedback source.
-- **Practice Modes:** Supports Free Speech, Interview Practice, Presentation Practice, and Daily Speaking Practice.
-- **Accounts and Demo Access:** Includes email/password registration, login, logout with server-side session revocation, `scrypt` password hashing, and strict per-user ownership of evaluations, analytics, goals, and PDF exports. **Continue as Demo** opens a clean, empty isolated demo workspace where deletions are disabled.
-- **Analytics and History:** Tracks overall and per-pillar trends, recurring weaknesses, 30-day activity, practice streaks, goals, searchable/filterable history, and side-by-side comparisons.
-- **Multilingual PDF Reports:** Generates downloadable ReportLab PDF scorecards using bundled Noto Sans Unicode fonts for English, Telugu, Devanagari, Tamil, and Kannada text.
+- **Audio Recording and Upload:** Record speech directly in the browser or upload WAV, MP3, M4A, OGG, and WEBM audio files.
+- **Multilingual Transcription:** Uses Faster-Whisper for speech recognition with support for English, Telugu, Hindi, Tamil, and Kannada. Gemini audio transcription provides a fallback for Telugu script when required.
+- **Five-Pillar Evaluation:** Evaluates communication skills using five weighted metrics:
+  - Fluency – 22%
+  - Clarity – 22%
+  - Vocabulary – 16%
+  - Acoustic Delivery – 22%
+  - Grammar – 18%
+- **AI Coaching:** Google Gemini generates structured feedback, strengths, improvement areas, sentence corrections, vocabulary suggestions, and practice recommendations. A deterministic local fallback is available when Gemini is unavailable.
+- **Practice Modes:** Includes Free Speech, Interview Practice, Presentation Practice, and Daily Speaking Practice.
+- **User Accounts and Demo Mode:** Supports account registration, login, and isolated user data. Demo Mode provides a separate sample workspace without requiring registration.
+- **Analytics and Progress Tracking:** Displays performance trends, recurring weaknesses, practice activity, goals, and speaking progress.
+- **Evaluation History:** Search, filter, review, and compare previous speaking evaluations.
+- **Multilingual PDF Reports:** Generates downloadable reports with scores, coaching feedback, and transcripts, supporting English, Telugu, Hindi, Tamil, and Kannada.
 
 ## Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
-| Frontend | React 18.2, TypeScript 5.2, Vite 5.0, Recharts 3.11, Lucide React 0.407 |
-| Backend | Python 3.11.9, FastAPI 0.111.0, Uvicorn 0.30.1, Pydantic 2.7.4 |
-| Database | SQLAlchemy 2.0.31, SQLite (`aiosqlite` 0.20.0), PostgreSQL (`asyncpg` 0.29.0) |
-| Speech Recognition | Faster-Whisper (`>=1.1.0`, INT8) |
-| Audio Processing | NumPy 1.26.4, SoundFile 0.12.1, `imageio-ffmpeg` (`>=0.6.0`), FFmpeg |
-| AI Coaching | Google Gemini API (`gemini-3-flash-preview`), HTTPX 0.27.0 |
-| PDF Generation | ReportLab 4.2.2, bundled Noto Sans Unicode TTF fonts |
-| Deployment | Docker, Docker Compose, Nginx 1.27 |
+| Frontend | React, TypeScript, Vite, Recharts |
+| Backend | Python, FastAPI, Pydantic |
+| Database | SQLite, PostgreSQL, SQLAlchemy |
+| Speech Recognition | Faster-Whisper |
+| Audio Processing | NumPy, SoundFile, FFmpeg |
+| AI Coaching | Google Gemini API |
+| PDF Reports | ReportLab, Noto Sans Unicode |
+| Deployment | Docker, Docker Compose, Nginx |
 
 ## Screenshots
 
 ### Dashboard
+
 ![Orato AI Dashboard](docs/screenshots/dashboard.png)
 
 ### Speech Evaluation Results
-![Orato AI Speech Evaluation Results](docs/screenshots/evaluation.png)
+
+![Orato AI Evaluation Results](docs/screenshots/evaluation.png)
 
 ## Installation and Setup
 
 ### Prerequisites
 
 - Python 3.11
-- Node.js 18 or later and npm
-- FFmpeg (for audio decoding)
+- Node.js 18 or later
+- npm
+- FFmpeg
 
 ### 1. Clone the Repository
 
@@ -53,7 +60,11 @@ git clone https://github.com/vangalasowjanya006-bit/Orato-AI.git
 cd Orato-AI
 ```
 
-### 2. Backend Setup
+### 2. Set Up the Backend
+
+Create and activate a virtual environment.
+
+**Windows (PowerShell):**
 
 ```powershell
 python -m venv .venv
@@ -61,7 +72,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-On macOS / Linux:
+**macOS / Linux:**
 
 ```bash
 python3 -m venv .venv
@@ -69,7 +80,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Frontend Setup
+### 3. Set Up the Frontend
 
 ```bash
 cd frontend
@@ -77,55 +88,58 @@ npm install
 cd ..
 ```
 
-### 4. Configure Environment
+### 4. Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill in your values:
+Copy `.env.example` to `.env`.
+
+**Windows (PowerShell):**
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-On macOS / Linux:
+**macOS / Linux:**
 
 ```bash
 cp .env.example .env
 ```
 
+Add your Gemini API key and configure the required environment variables in `.env`.
+
 ## Environment Variables
 
 | Variable | Default / Example | Description |
 |---|---|---|
-| `APP_NAME` | `Orato AI` | Application name exposed in API metadata and health checks. |
-| `APP_ENV` | `development` | Environment mode (`development` or `production`). |
-| `DEBUG` | `false` | Enables debug behavior and API docs in production when `true`. |
-| `API_V1_STR` | `/api/v1` | Prefix for backend API endpoints. |
-| `HOST` | `0.0.0.0` | Server bind host. |
-| `PORT` | `8000` | Server bind port. |
-| `SECRET_KEY` | `replace-with-a-strong-random-secret-key` | Secret used to sign authentication tokens. |
-| `AUTH_TOKEN_EXPIRE_HOURS` | `72` | Session token lifetime in hours. |
-| `DEMO_MODE_ENABLED` | `true` | Enables or disables isolated Demo Mode access. |
-| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed frontend origins. |
-| `DATABASE_URL` | `sqlite:///./data/orato.db` | SQLite URL for local dev or PostgreSQL URL for production. |
-| `AUDIO_UPLOAD_DIR` | `static/uploads` | Storage directory for uploaded/retained audio files. |
-| `MAX_CONTENT_LENGTH` | `20971520` | Maximum audio upload size in bytes (20 MB). |
-| `RETAIN_AUDIO_DEFAULT` | `true` | Default preference for keeping audio for playback. |
-| `WHISPER_MODEL_NAME` | `small` | Multilingual Whisper model size for Faster-Whisper. |
-| `WHISPER_ENGINE` | `auto` | Transcription engine (`auto`, `faster_whisper`, or `transformers`). |
-| `WHISPER_COMPUTE_TYPE` | `int8` | Compute type for Faster-Whisper on CPU. |
-| `PRELOAD_WHISPER` | `false` | Loads Whisper at startup when `true`. |
-| `MODEL_CACHE_DIR` | `ai/models` | Local model cache directory. |
-| `GEMINI_API_KEY` | `YOUR_GEMINI_API_KEY_HERE` | Optional Gemini API key for AI coaching and Telugu script fallback. |
-| `GEMINI_MODEL` | `gemini-3-flash-preview` | Gemini model used for coaching feedback. |
-| `GEMINI_TIMEOUT_SECONDS` | `15` | Request timeout for Gemini calls in seconds. |
-| `WEIGHT_FLUENCY` | `0.22` | Fluency weight (weights auto-normalize). |
-| `WEIGHT_CLARITY` | `0.22` | Clarity weight. |
-| `WEIGHT_VOCABULARY` | `0.16` | Vocabulary weight. |
-| `WEIGHT_DELIVERY` | `0.22` | Delivery weight. |
-| `WEIGHT_GRAMMAR` | `0.18` | Grammar weight. |
-| `LOG_LEVEL` | `INFO` | Logging level. |
-| `LOG_FORMAT` | `text` | Log format (`text` or `json`). |
-| `LOG_FILE` | `logs/orato.log` | Local rotating log file path. |
-| `VITE_API_BASE_URL` | *(empty locally)* | Backend origin URL when frontend and backend are hosted separately. |
+| `APP_NAME` | `Orato AI` | Application name |
+| `APP_ENV` | `development` | Application environment |
+| `DEBUG` | `false` | Debug mode |
+| `SECRET_KEY` | Your secret key | Authentication security |
+| `AUTH_TOKEN_EXPIRE_HOURS` | `72` | Authentication session lifetime |
+| `DEMO_MODE_ENABLED` | `true` | Enables Demo Mode |
+| `CORS_ORIGINS` | `http://localhost:5173` | Allowed frontend origins |
+| `DATABASE_URL` | `sqlite:///./data/orato.db` | Database connection |
+| `WHISPER_MODEL_NAME` | `small` | Speech recognition model |
+| `WHISPER_ENGINE` | `auto` | Transcription engine |
+| `WHISPER_COMPUTE_TYPE` | `int8` | Whisper compute configuration |
+| `PRELOAD_WHISPER` | `false` | Loads Whisper during startup |
+| `GEMINI_API_KEY` | Your Gemini API key | AI coaching and Telugu transcription fallback |
+| `GEMINI_MODEL` | `gemini-3-flash-preview` | Gemini model |
+| `GEMINI_TIMEOUT_SECONDS` | `15` | Gemini request timeout |
+| `AUDIO_UPLOAD_DIR` | `static/uploads` | Audio storage directory |
+| `MAX_CONTENT_LENGTH` | `20971520` | Maximum upload size (20 MB) |
+| `RETAIN_AUDIO_DEFAULT` | `true` | Default audio retention setting |
+| `MODEL_CACHE_DIR` | `ai/models` | Speech model cache directory |
+| `WEIGHT_FLUENCY` | `0.22` | Fluency scoring weight |
+| `WEIGHT_CLARITY` | `0.22` | Clarity scoring weight |
+| `WEIGHT_VOCABULARY` | `0.16` | Vocabulary scoring weight |
+| `WEIGHT_DELIVERY` | `0.22` | Delivery scoring weight |
+| `WEIGHT_GRAMMAR` | `0.18` | Grammar scoring weight |
+| `LOG_LEVEL` | `INFO` | Logging level |
+| `LOG_FORMAT` | `text` | Log output format |
+| `LOG_FILE` | `logs/orato.log` | Log file location |
+| `VITE_API_BASE_URL` | Empty locally | Optional backend URL for separate frontend hosting |
+
+Keep API keys, `.env` files, database files, and other sensitive data out of version control.
 
 ## Running Locally
 
@@ -135,27 +149,35 @@ Start the backend from the project root:
 python -m uvicorn backend.app.main:app --reload --port 8000
 ```
 
-Start the frontend in a second terminal:
+Open a second terminal and start the frontend:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. From the landing page select **Get Started** or **Login** to register, sign in, or choose **Continue as Demo**.
+Open the application:
+
+**http://localhost:5173**
+
+Create an account, log in, or choose **Continue as Demo** to explore the application.
 
 ## Running with Docker
 
-Build and start PostgreSQL, the FastAPI backend, and the Nginx frontend:
+Build and start the application using Docker Compose:
 
 ```bash
 docker compose up --build -d
 ```
 
-- Frontend: `http://localhost:8080`
-- Backend health check: `http://localhost:8000/api/v1/health`
+Once the containers are running:
 
-Stop the services with:
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:8080 |
+| Backend Health | http://localhost:8000/api/v1/health |
+
+To stop the containers:
 
 ```bash
 docker compose down
