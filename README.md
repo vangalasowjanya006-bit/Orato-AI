@@ -1,5 +1,7 @@
 # Orato AI
 
+**Live Demo:** [https://orato-ai.onrender.com](https://orato-ai.onrender.com)
+
 Orato AI is a speech intelligence and communication coaching platform that helps users evaluate their speaking skills, practice different communication scenarios, and track their progress over time.
 
 Users can record their voice or upload audio files to receive speech transcriptions, detailed communication scores, acoustic analysis, and AI-powered coaching feedback. The platform also supports multilingual speech recognition, personalized practice, and downloadable PDF reports.
