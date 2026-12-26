@@ -110,34 +110,12 @@ Add your Gemini API key and configure the required environment variables in `.en
 
 | Variable | Default / Example | Description |
 |---|---|---|
-| `APP_NAME` | `Orato AI` | Application name |
-| `APP_ENV` | `development` | Application environment |
-| `DEBUG` | `false` | Debug mode |
-| `SECRET_KEY` | Your secret key | Authentication security |
-| `AUTH_TOKEN_EXPIRE_HOURS` | `72` | Authentication session lifetime |
-| `DEMO_MODE_ENABLED` | `true` | Enables Demo Mode |
+| `GEMINI_API_KEY` | Your Gemini API key | Enables AI coaching and Telugu transcription fallback |
+| `GEMINI_MODEL` | `gemini-3-flash-preview` | Gemini model used for coaching |
+| `SECRET_KEY` | Your secret key | Signs authentication tokens |
+| `DATABASE_URL` | `sqlite:///./data/orato.db` | SQLite locally or PostgreSQL in production |
 | `CORS_ORIGINS` | `http://localhost:5173` | Allowed frontend origins |
-| `DATABASE_URL` | `sqlite:///./data/orato.db` | Database connection |
-| `WHISPER_MODEL_NAME` | `small` | Speech recognition model |
-| `WHISPER_ENGINE` | `auto` | Transcription engine |
-| `WHISPER_COMPUTE_TYPE` | `int8` | Whisper compute configuration |
-| `PRELOAD_WHISPER` | `false` | Loads Whisper during startup |
-| `GEMINI_API_KEY` | Your Gemini API key | AI coaching and Telugu transcription fallback |
-| `GEMINI_MODEL` | `gemini-3-flash-preview` | Gemini model |
-| `GEMINI_TIMEOUT_SECONDS` | `15` | Gemini request timeout |
-| `AUDIO_UPLOAD_DIR` | `static/uploads` | Audio storage directory |
-| `MAX_CONTENT_LENGTH` | `20971520` | Maximum upload size (20 MB) |
-| `RETAIN_AUDIO_DEFAULT` | `true` | Default audio retention setting |
-| `MODEL_CACHE_DIR` | `ai/models` | Speech model cache directory |
-| `WEIGHT_FLUENCY` | `0.22` | Fluency scoring weight |
-| `WEIGHT_CLARITY` | `0.22` | Clarity scoring weight |
-| `WEIGHT_VOCABULARY` | `0.16` | Vocabulary scoring weight |
-| `WEIGHT_DELIVERY` | `0.22` | Delivery scoring weight |
-| `WEIGHT_GRAMMAR` | `0.18` | Grammar scoring weight |
-| `LOG_LEVEL` | `INFO` | Logging level |
-| `LOG_FORMAT` | `text` | Log output format |
-| `LOG_FILE` | `logs/orato.log` | Log file location |
-| `VITE_API_BASE_URL` | Empty locally | Optional backend URL for separate frontend hosting |
+| `VITE_API_BASE_URL` | Empty locally | Backend URL when frontend is hosted separately |
 
 Keep API keys, `.env` files, database files, and other sensitive data out of version control.
 
